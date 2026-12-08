@@ -1,0 +1,21 @@
+IUDITEC WEB 4.0 - INSTRUCCIONES DE INSTALACIÓN EN FILES.IUDITEC.COM (PHP / APACHE)
+====================================================================================
+
+Archivos incluidos en este paquete (ya renombrados y listos):
+- index.html        (Portada principal y oferta académica)
+- master.html       (Panel Master Control)
+- docente.html      (Portal Docente y Sala de Juntas 3D)
+- usuario.html      (Portal del Alumno)
+- core_engine.js    (Motor de sincronización en red)
+- script.js         (Utilidades de terminal interactiva)
+- api.php           (Backend PHP para guardar cursos, alumnos y comprobantes)
+- .htaccess         (Rutas automáticas /api/db y /api/upload para Apache)
+- storage/uploads/  (Carpeta donde se guardan la base de datos y los archivos subidos)
+- video/            (Carpeta para tu video.mp4 e imágenes de cursos)
+
+Pasos de subida por files.iuditec.com:
+1. Descomprime este archivo ZIP en tu computadora.
+2. Entra a files.iuditec.com, selecciona todos los archivos viejos y elimínalos.
+3. Sube todo el contenido descomprimido directamente a la raíz de files.iuditec.com.
+4. Si tienes tu archivo video.mp4 o imágenes (imagen1.jpeg, default.jpeg), colócalos dentro de la carpeta video/.
+5. Abre https://www.iuditec.com y recarga con Ctrl + F5.

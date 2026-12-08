@@ -1,0 +1,11 @@
+DirectoryIndex index.html index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^api/db/?$ api.php?action=db [L,QSA]
+    RewriteRule ^api/upload/?$ api.php?action=upload [L,QSA]
+</IfModule>
+
+<Files "iuditec_db.json">
+    Require all denied
+</Files>

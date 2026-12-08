@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instituto Universitario de Innovación Tecnológica | Innovation & Tech</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0a0f1a;
+            --surface: #161e2d;
+            --accent: #0062ff;
+            --accent-glow: rgba(0, 98, 255, 0.4);
+            --text-main: #ffffff;
+            --text-dim: #94a3b8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+        body { background-color: var(--bg); color: var(--text-main); scroll-behavior: smooth; }
+
+        /* --- NAVEGACIÓN --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1.5rem 8%; background: rgba(10, 15, 26, 0.8);
+            backdrop-filter: blur(15px); position: sticky; top: 0; z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .logo { font-weight: 900; font-size: 3rem; color: var(--text-main); letter-spacing: -1px; }
+        .logo span { color: var(--accent); }
+        
+        .btn-link {
+            text-decoration: none; color: white; background: var(--accent);
+            padding: 0.8rem 1.6rem; border-radius: 12px; font-weight: 600;
+            transition: 0.3s; box-shadow: 0 4px 15px var(--accent-glow);
+        }
+
+        .card-hover:hover { transform: translateY(-10px); border-color: rgba(255, 255, 255, 0.2); }
+        .btn-link:hover { transform: translateY(-2px); box-shadow: 0 8px 25px var(--accent-glow); }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        /* --- PARCHE DE VISIBILIDAD DE VIDEO CORE --- */
+        .hero {
+            position: relative !important;
+            background-color: transparent !important;
+            background: transparent !important;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .hero-video-container {
+            position: absolute !important;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1 !important;
+        }
+
+        .hero-video-bg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.25 !important;
+            filter: none !important;
+        }
+
+        #inicio {
+            position: relative !important;
+            z-index: 10 !important;
+            background: transparent !important;
+        }
+
+        footer { padding: 4rem 8%; text-align: center; border-top: 1px solid rgba(255,255,255,0.05); color: var(--text-dim); }
+
+        @media (max-width: 768px) {
+            .hero h1 { letter-spacing: -1px; }
+            nav { padding: 1rem 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+            <div class="flex flex-col items-center justify-center group cursor-pointer">
+                <div class="relative flex items-center justify-center w-16 h-16 bg-indigo-600 rounded-2xl shadow-lg shadow-indigo-500/50 transition-all duration-300 group-hover:scale-105 group-hover:shadow-indigo-500/70 mb-3">
+                    <i class="fas fa-microchip text-3xl text-white"></i>
+                </div>
+                <h1 class="text-3xl font-black tracking-tight text-white uppercase italic">
+                    IUDI<span class="text-indigo-400 not-italic">TEC</span>
+                </h1>
+                <span class="hidden sm:inline-block text-[8px] md:text-[10px] tracking-[0.2em] md:tracking-[0.3em] text-indigo-300/60 font-medium uppercase mt-1 transition-all">
+                    Innovation & Tech
+                </span>
+            </div>
+        </div>
+
+        <!-- NAV ACCESOS CORE HORIZONTAL -->
+        <div class="flex items-center gap-4 no-print">
+            <a href="usuario.html" title="Acceso Alumno" class="group flex items-center gap-3 px-5 py-2.5 glass rounded-2xl border border-white/10 hover:border-white/40 transition-all duration-300 shadow-lg">
+                <i class="fa-solid fa-user-graduate text-white text-xs group-hover:scale-110 transition-transform"></i>
+                <span class="text-[10px] font-black uppercase tracking-widest text-white">Alumno</span>
+            </a>
+
+            <a href="docente.html" title="Acceso Docente" class="group flex items-center gap-3 px-5 py-2.5 glass rounded-2xl border border-emerald-500/10 hover:border-emerald-500/50 transition-all duration-300 shadow-lg">
+                <i class="fa-solid fa-chalkboard-user text-emerald-400 text-xs group-hover:scale-110 transition-transform"></i>
+                <span class="text-[10px] font-black uppercase tracking-widest text-emerald-400">Docente</span>
+            </a>
+        </div>
+    </nav>
+
+    <header class="hero relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div class="hero-video-container">
+            <div class="hero-gradient-overlay"></div>
+            <video autoplay loop muted playsinline class="hero-video-bg">
+                <source src="video/video.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <section id="inicio" class="relative z-10 container mx-auto px-6 text-center">
+            <div class="inline-block px-4 py-1.5 border border-blue-500/30 bg-blue-500/10 rounded-full text-blue-400 text-xs font-black mb-6 tracking-widest uppercase italic animate-pulse">
+                "Programas de Formación Intensiva y Bootcamps Tecnológicos"
+            </div>
+            
+            <h1 class="text-5xl md:text-8xl font-black mb-6 leading-tight tracking-tighter uppercase italic text-white">
+                El futuro no se espera, <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-400 to-emerald-400">se programa</span>
+            </h1>
+            
+            <p class="text-gray-400 text-base md:text-lg max-w-2xl mx-auto mb-10 leading-relaxed font-medium">
+                Especialízate en un <strong class="text-white font-extrabold">entorno de alta gerencia, simulación real y mentoría doble</strong>. Formación de alta densidad práctica con las tecnologías que dominan el mercado global de desarrollo.
+            </p>
+
+            <div class="flex justify-center items-center">
+                <a href="#oferta-academica" class="px-10 py-4 bg-blue-600 rounded-2xl font-black text-xs uppercase tracking-widest text-white shadow-lg shadow-blue-500/30 hover:bg-blue-500 hover:scale-105 transition-all duration-300">
+                    Explorar Cursos
+                </a>
+            </div>
+        </section>
+    </header>
+
+    <!-- MODAL FLOTANTE PARA VIDEO INSTITUCIONAL -->
+    <div id="modal-video-institucional" class="fixed inset-0 bg-black/95 backdrop-blur-md hidden flex items-center justify-center p-4 z-[2000]" onclick="cerrarVideoModal()">
+        <div class="w-full max-w-4xl aspect-video bg-slate-950 rounded-[2rem] border border-white/10 overflow-hidden shadow-2xl relative" onclick="event.stopPropagation()">
+            <button onclick="cerrarVideoModal()" class="absolute top-4 right-4 z-10 w-10 h-10 bg-black/50 text-white rounded-full flex items-center justify-center hover:bg-rose-600 transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <iframe id="iframe-institucional" class="w-full h-full" src="" title="IUDITEC Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <!-- CARD DE BECAS -->
+    <div class="max-w-sm mx-auto my-12 bg-white rounded-xl shadow-2xl overflow-hidden border border-blue-100 hover:scale-105 transition-transform duration-300">
+        <div class="p-8">
+            <div class="flex items-center justify-center w-12 h-12 bg-blue-600 rounded-full mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path d="M12 14l9-5-9-5-9 5 9 5z" />
+                    <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                </svg>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-800 mb-2 leading-tight">
+                Pregunta por Nuestro Sistema de <span class="text-blue-600 font-extrabold text-3xl block">BECAS</span>
+            </h2>
+            <p class="text-gray-600 text-sm mb-6">
+                No dejes que el presupuesto detenga el talento. Tenemos opciones diseñadas para que el futuro de tu hijo comience hoy en <strong>IUDITEC</strong>.
+            </p>
+            <button onclick="abrirChatConTema('becas')" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg shadow-lg transform active:scale-95 transition-all cursor-pointer">
+                SOLICITAR INFORMACIÓN
+            </button>
+        </div>
+        <div class="bg-gray-50 py-3 text-center border-t border-gray-100">
+            <span class="text-xs text-blue-500 font-semibold uppercase tracking-widest">Cupos Limitados 2026</span>
+        </div>
+    </div>
+
+    <section id="diferenciales" class="py-32 bg-slate-900/30 border-t border-b border-white/5">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-20">
+                <span class="text-indigo-500 font-black uppercase text-[10px] tracking-[0.4em] block mb-3">¿Por qué estudiar con nosotros?</span>
+                <h2 class="text-4xl md:text-5xl font-black italic uppercase tracking-tighter text-white">La Diferencia <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-400">IUDITEC</span></h2>
+                <p class="text-gray-500 italic mt-2 text-sm max-w-xl mx-auto">No somos una academia tradicional de tutoriales pregrabados. Diseñamos un ecosistema de alto rendimiento.</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-3 gap-10">
+                <div class="bg-slate-900 border border-white/5 p-8 rounded-[2.5rem] card-hover transition-all duration-300 group hover:border-blue-500/30 relative overflow-hidden">
+                    <div class="absolute -top-10 -right-10 w-24 h-24 bg-blue-600/5 blur-xl group-hover:bg-blue-600/10 transition-colors"></div>
+                    <div class="w-14 h-14 bg-blue-600/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-blue-600 text-blue-400 group-hover:text-white transition-all duration-300 shadow-md text-xl">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <span class="text-blue-500 font-black text-xs uppercase tracking-widest block mb-2">01 • Exclusividad Extrema</span>
+                    <h3 class="text-2xl font-black italic uppercase text-white mb-4 tracking-tight">Metodología de Sala de Juntas</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed font-medium">
+                        Eliminamos los salones masivos de Zoom donde eres un número más. Nuestras sesiones operan bajo formato corporativo con un <strong class="text-white">máximo estricto de 12 participantes</strong> por sala para garantizar debates y aprendizaje real.
+                    </p>
+                </div>
+
+                <div class="bg-slate-900 border border-white/5 p-8 rounded-[2.5rem] card-hover transition-all duration-300 group hover:border-indigo-500/30 relative overflow-hidden">
+                    <div class="absolute -top-10 -right-10 w-24 h-24 bg-indigo-600/5 blur-xl group-hover:bg-indigo-600/10 transition-colors"></div>
+                    <div class="w-14 h-14 bg-indigo-600/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-indigo-600 text-indigo-400 group-hover:text-white transition-all duration-300 shadow-md text-xl">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                    </div>
+                    <span class="text-indigo-500 font-black text-xs uppercase tracking-widest block mb-2">02 • Sistema Dual</span>
+                    <h3 class="text-2xl font-black italic uppercase text-white mb-4 tracking-tight">Mentoría Doble en Vivo</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed font-medium">
+                        Cada sesión cuenta con dos profesionales simultáneos en los controles: un <strong class="text-white">Facilitador Experto</strong> encargado de la materia técnica y un <strong class="text-white">Facilitador Metodológico</strong> que guía tu proceso cognitivo paso a paso.
+                    </p>
+                </div>
+
+                <div class="bg-slate-900 border border-white/5 p-8 rounded-[2.5rem] card-hover transition-all duration-300 group hover:border-emerald-500/30 relative overflow-hidden">
+                    <div class="absolute -top-10 -right-10 w-24 h-24 bg-emerald-600/5 blur-xl group-hover:bg-emerald-600/10 transition-colors"></div>
+                    <div class="w-14 h-14 bg-emerald-600/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-emerald-600 text-emerald-400 group-hover:text-white transition-all duration-300 shadow-md text-xl">
+                        <i class="fa-solid fa-briefcase"></i>
+                    </div>
+                    <span class="text-emerald-500 font-black text-xs uppercase tracking-widest block mb-2">03 • Entorno Corporativo</span>
+                    <h3 class="text-2xl font-black italic uppercase text-white mb-4 tracking-tight">Entorno de Simulación Real</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed font-medium">
+                        No vienes a memorizar teoría obsoleta. Vienes a resolver problemas de negocio reales, simulando el ritmo operativo, las herramientas de colaboración y la toma de decisiones de los roles gerenciales más demandados.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTENEDOR FLOTANTE DERECHA -->
+    <div class="fixed right-4 top-1/2 -translate-y-1/2 z-50 flex flex-col gap-4">
+        <a href="https://wa.me/584145825482?text=%C2%A1Hola!%20Qu%C3%A9%20gusto%20contactar%20con%20IUDITEC.%20Quisiera%20informaci%C3%B3n%20sobre%20los%20programas%20y%20becas%20disponibles."
+           target="_blank" rel="noopener noreferrer"
+           class="group flex items-center justify-center w-14 h-14 bg-green-500 rounded-full shadow-2xl hover:scale-110 transition-all duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.246 2.248 3.484 5.232 3.484 8.412-.003 6.557-5.338 11.892-11.893 11.892-1.997-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.438 9.889-9.886.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
+            </svg>
+            <span class="absolute right-16 bg-gray-800 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                WhatsApp IUDITEC
+            </span>
+        </a>
+
+        <a href="https://www.instagram.com/iuditec/" target="_blank" rel="noopener noreferrer"
+           class="group flex items-center justify-center w-14 h-14 bg-gradient-to-tr from-yellow-400 via-pink-500 to-purple-600 rounded-full shadow-2xl hover:scale-110 transition-all duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+            <span class="absolute right-16 bg-gray-800 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                Instagram IUDITEC
+            </span>
+        </a>
+    </div>
+
+    <!-- SECCIÓN DE CURSOS DINÁMICOS -->
+    <section id="oferta-academica" class="py-20 px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-5xl font-black italic uppercase tracking-tighter text-white">Nuestra Oferta <span class="text-indigo-500">Master</span></h2>
+            <p class="text-slate-500 font-bold uppercase text-[10px] tracking-[0.4em] mt-4">Inscríbete ahora y asegura tu cupo en el Core 2026</p>
+        </div>
+
+        <div id="landing-cursos-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+    </section>
+
+    <!-- MODAL DE PRE-INSCRIPCIÓN CON MÓDULO DE PAGO BANCARIO -->
+    <div id="modal-publico" class="fixed inset-0 bg-black/95 backdrop-blur-md hidden flex items-center justify-center p-4 z-[1000]">
+        <div class="glass pt-12 p-8 pb-10 rounded-[2.5rem] w-full max-w-md border border-indigo-500/30 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-indigo-500 to-transparent opacity-50"></div>
+
+            <!-- PASO 1 -->
+            <div id="pago-paso-1" class="space-y-4">
+                <h3 class="text-xl font-black mb-1 italic uppercase text-white tracking-tighter text-center">Inscripción <span class="text-indigo-500">Live</span></h3>
+                <p id="curso-seleccionado-label" class="text-indigo-400 font-bold uppercase text-[9px] mb-8 italic tracking-[0.2em] text-center">---</p>
+                
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-[8px] font-black uppercase text-slate-500 tracking-widest mb-1">Nombre Completo del Alumno</label>
+                        <input type="text" id="reg-nombre" placeholder="Nombre Completo" style="color:#000!important; background:#fff!important; font-weight:700;" class="w-full p-3 rounded-xl outline-none text-sm shadow-inner transition-all focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[8px] font-black uppercase text-slate-500 tracking-widest mb-1">Cédula de Identidad</label>
+                            <input type="text" id="reg-cedula" placeholder="Ej: 25145862" style="color:#000!important; background:#fff!important; font-weight:700;" class="w-full p-3 rounded-xl outline-none text-sm shadow-inner transition-all focus:ring-2 focus:ring-indigo-500" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                        </div>
+                        <div>
+                            <label class="block text-[8px] font-black uppercase text-slate-500 tracking-widest mb-1">Teléfono Móvil</label>
+                            <input type="text" id="reg-telefono" placeholder="Ej: 04145825482" style="color:#000!important; background:#fff!important; font-weight:700;" class="w-full p-3 rounded-xl outline-none text-sm shadow-inner transition-all focus:ring-2 focus:ring-indigo-500" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-[8px] font-black uppercase text-slate-500 tracking-widest mb-1">Correo Electrónico de Contacto</label>
+                        <input type="email" id="reg-email" placeholder="Correo Electrónico" style="color:#000!important; background:#fff!important; font-weight:700;" class="w-full p-3 rounded-xl outline-none text-sm shadow-inner transition-all focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                    
+                    <div class="p-4 bg-white/5 rounded-2xl border border-white/5 text-left mt-4">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-slate-400 text-[8px] font-black uppercase tracking-widest italic">Inversión Final:</span>
+                            <span id="reg-precio" class="text-white font-black text-lg">$0.00</span>
+                        </div>
+                        <p class="text-[8px] text-slate-500 font-bold uppercase italic leading-tight">Acceso inmediato post-registro</p>
+                    </div>
+
+                    <div class="pt-4 space-y-2">
+                        <button onclick="procesarPaso1()" class="w-full bg-indigo-600 py-3.5 rounded-xl font-black text-white uppercase tracking-widest text-[10px] shadow-lg shadow-indigo-500/20 hover:bg-indigo-500 transition-all active:scale-95">Proceder al Pago</button>
+                        <button onclick="cerrarModalPublico()" class="w-full text-slate-500 font-black uppercase text-[9px] hover:text-white transition-colors">Cancelar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PASO 2 -->
+            <div id="pago-paso-2" class="hidden text-left max-h-[75vh] overflow-y-auto pr-1">
+                <h3 class="text-xl font-black mb-1 italic uppercase text-white tracking-tighter text-center">Detalles de <span class="text-emerald-400">Pago</span></h3>
+                <p class="text-slate-400 text-[9px] font-bold uppercase mb-4 tracking-wider text-center">Transfiere e ingresa tu comprobante</p>
+                
+                <div class="p-3.5 bg-white/5 rounded-2xl border border-emerald-500/20 mb-4 space-y-1.5 text-[11px] font-bold uppercase italic leading-tight">
+                    <p class="text-emerald-400 text-[8px] font-black tracking-widest border-b border-white/10 pb-1 mb-1">CUENTA INSTITUCIONAL IUDITEC GROUP SA</p>
+                    <p class="flex justify-between text-slate-400">Banco: <span class="text-white">Banco Nacional de Crédito (BNC)</span></p>
+                    <p class="flex justify-between text-slate-400">R.I.F.: <span class="text-white">J-50876722-5</span></p>
+                    <p class="flex justify-between text-slate-400">Cuenta: <span class="text-white">0191-0185-16-2100148990</span></p>
+                    <p class="flex justify-between text-slate-400">Pago Móvil: <span class="text-white">BNC • 0414-582-5482</span></p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 mb-4">
+                    <div>
+                        <label class="block text-[8px] font-black uppercase text-slate-500 tracking-widest mb-1">Banco Origen</label>
+                        <select id="reg-banco-origen" style="color:#000!important; background:#fff!important; font-weight:700;" class="w-full p-2.5 rounded-xl outline-none text-xs shadow-inner cursor-pointer">
+                            <option value="" disabled selected>Seleccione</option>
+                            <option value="Banesco">Banesco</option>
+                            <option value="Mercantil">Mercantil</option>
+                            <option value="Provincial">Provincial</option>
+                            <option value="Venezuela">Venezuela</option>
+                            <option value="BNC">BNC</option>
+                            <option value="Otros">Otros</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[8px] font-black uppercase text-slate-500 tracking-widest mb-1">Nro Referencia</label>
+                        <input type="text" id="reg-referencia" placeholder="Ej: 482548" style="color:#000!important; background:#fff!important; font-weight:700;" class="w-full p-2.5 rounded-xl outline-none text-xs shadow-inner" maxlength="8" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                    </div>
+                </div>
+
+                <div class="space-y-1.5 mb-5">
+                    <label class="block text-[8px] font-black uppercase text-slate-500 tracking-widest">Capture de transferencia / pago móvil (Soporte)</label>
+                    <div class="relative flex items-center justify-center w-full h-20 bg-white/5 hover:bg-white/10 border-2 border-dashed border-white/10 rounded-xl cursor-pointer transition-colors group">
+                        <input type="file" id="reg-comprobante" accept="image/*" onchange="validarArchivo(this)" class="absolute inset-0 opacity-0 cursor-pointer z-10">
+                        <div class="text-center no-print">
+                            <i id="icon-upload" class="fa-solid fa-cloud-arrow-up text-lg text-slate-500 group-hover:text-emerald-400 transition-colors mb-0.5"></i>
+                            <p id="text-upload" class="text-[9px] font-bold text-slate-400 uppercase tracking-tighter">Seleccionar Imagen</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <button onclick="confirmarAutoInscripcion()" class="w-full bg-emerald-600 py-3 rounded-xl font-black text-white uppercase tracking-widest text-[10px] shadow-lg shadow-emerald-500/20 hover:bg-emerald-500 transition-all active:scale-95">Confirmar y Activar Matrícula</button>
+                    <button onclick="regresarPaso1()" class="w-full text-slate-500 font-black uppercase text-[9px] hover:text-white transition-colors text-center block">Volver a mis datos</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER Y CHATBOT IUDIBOT -->
+    <footer>
+        <button onclick="toggleChatbot()" id="btn-chatbot-launcher" class="fixed bottom-6 left-6 z-[1500] w-14 h-14 bg-indigo-600 rounded-full shadow-2xl shadow-indigo-500/50 flex items-center justify-center hover:scale-110 hover:bg-indigo-500 transition-all duration-300 no-print cursor-pointer">
+            <i id="chat-icon-state" class="fa-solid fa-comment-dots text-white text-xl"></i>
+        </button>
+
+        <div id="wrapper-chatbot" class="fixed bottom-24 left-6 w-[350px] h-[480px] bg-white rounded-[2.5rem] border border-slate-200 shadow-2xl flex flex-col justify-between overflow-hidden z-[1500] hidden no-print">
+            <div class="p-5 border-b border-slate-100 bg-slate-50 flex items-center justify-between relative">
+                <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-indigo-500 to-transparent opacity-50"></div>
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 bg-indigo-600 rounded-xl flex items-center justify-center relative">
+                        <i class="fa-solid fa-robot text-white text-sm"></i>
+                        <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 rounded-full border-2 border-white"></span>
+                    </div>
+                    <div class="text-left">
+                        <h4 class="text-xs font-black uppercase text-slate-800 tracking-wider italic">IUDI<span class="text-indigo-600 not-italic">BOT</span></h4>
+                        <p class="text-[8px] text-slate-400 font-bold uppercase tracking-widest">Asistente Virtual Core</p>
+                    </div>
+                </div>
+                <button onclick="toggleChatbot()" class="text-slate-400 hover:text-slate-700 transition-colors text-sm">
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+            </div>
+
+            <div id="chatbot-logs" class="flex-1 p-5 overflow-y-auto space-y-3 text-left bg-white">
+                <div class="flex items-start gap-2 max-w-[85%] mb-4">
+                    <div class="p-3 bg-slate-100 border border-slate-200 rounded-2xl rounded-tl-none text-xs text-slate-700 leading-relaxed font-medium">
+                        ¡Un cordial saludo de parte del equipo de <strong>IUDITEC</strong>! 🎓<br><br>
+                        Estamos felices de tenerte por aquí. ¿Te interesaría saber más de nosotros?
+                    </div>
+                </div>
+                
+                <div id="iuditec-decision-block" class="flex flex-col gap-2 mt-2 max-w-[85%]">
+                    <button onclick="procesarDecisionArbol('si')" class="w-full py-2.5 px-4 bg-indigo-600 hover:bg-indigo-700 rounded-xl text-left text-xs font-bold text-white transition-all duration-300 cursor-pointer shadow-sm">
+                        🟢 Sí, me interesa
+                    </button>
+                    <button onclick="procesarDecisionArbol('no')" class="w-full py-2.5 px-4 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-xl text-left text-xs font-bold text-slate-600 transition-all duration-300 cursor-pointer">
+                        🔴 No, gracias
+                    </button>
+                </div>
+            </div>
+
+            <div class="px-5 pb-3 pt-1 flex flex-wrap gap-1.5 justify-start bg-white">
+                <button onclick="triggerQuickReply('cursos')" class="text-[9px] font-black uppercase tracking-wider italic bg-indigo-50 hover:bg-indigo-100 text-indigo-600 border border-indigo-200 px-2.5 py-1.5 rounded-xl transition cursor-pointer">📚 Cursos</button>
+                <button onclick="triggerQuickReply('becas')" class="text-[9px] font-black uppercase tracking-wider italic bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-2.5 py-1.5 rounded-xl transition cursor-pointer">🎓 Becas</button>
+                <button onclick="triggerQuickReply('mi id')" class="text-[9px] font-black uppercase tracking-wider italic bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 px-2.5 py-1.5 rounded-xl transition cursor-pointer">🔑 Mi ID</button>
+            </div>
+
+            <div class="p-4 border-t border-slate-100 bg-slate-50">
+                <div class="flex gap-2 items-center">
+                    <input type="text" id="chatbot-input-text" placeholder="Escribe tu mensaje o iuditec..." onkeydown="if(event.key==='Enter') sendChatbotMsg()" style="color:#1e293b!important; background:#ffffff!important; border:1px solid #cbd5e1!important; font-weight:600;" class="flex-1 p-2.5 rounded-xl outline-none text-xs shadow-sm">
+                    <button onclick="sendChatbotMsg()" class="w-9 h-9 bg-indigo-600 rounded-xl flex items-center justify-center text-white hover:bg-indigo-500 transition-all active:scale-95 cursor-pointer shadow-md">
+                        <i class="fa-solid fa-paper-plane text-xs"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <p>© 2026 IUDITEC GROUP SA • <a href="master.html" style="color: var(--accent); text-decoration: none;">Ir al Panel Master</a></p>
+    </footer>
+
+    <!-- VINCULACIÓN CON EL MOTOR CORE -->
+    <script src="core_engine.js"></script>
+    <script>
+        let cursoParaInscribir = null;
+
+        function sincronizarCoreLocal() {
+            try {
+                const raw = localStorage.getItem(CORE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && Array.isArray(parsed.cursos)) {
+                        iuditecDB = parsed;
+                    }
+                }
+            } catch (e) {}
+        }
+
+        function obtenerRutaImagenCurso(curso, index) {
+            if (curso && curso.imagen && curso.imagen.trim() !== "") {
+                return curso.imagen.trim();
+            }
+            return `video/imagen${index + 1}.jpeg`;
+        }
+
+        function cerrarVideoModal() {
+            const modal = document.getElementById('modal-video-institucional');
+            const iframe = document.getElementById('iframe-institucional');
+            if (iframe) iframe.src = "";
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function abrirChatConTema(tema) {
+            const chatWindow = document.getElementById('wrapper-chatbot');
+            if (chatWindow.classList.contains('hidden')) {
+                toggleChatbot();
+            }
+            triggerQuickReply(tema);
+        }
+
+        // 1. Renderizar Cursos en la sección Oferta Master leyendo siempre del Core (Master)
+        function renderOfertaLanding() {
+            sincronizarCoreLocal();
+            const grid = document.getElementById('landing-cursos-grid');
+            const cursosActivos = iuditecDB.cursos || [];
+
+            if (cursosActivos.length === 0) {
+                grid.innerHTML = `<p class="col-span-full text-center text-slate-500 italic font-bold uppercase text-xs">No hay cursos abiertos en este momento.</p>`;
+                return;
+            }
+
+            grid.innerHTML = cursosActivos.map((c, index) => {
+                const rutaMedia = obtenerRutaImagenCurso(c, index);
+                const esVideo = c.mediaTipo === 'video' || /^data:video\//i.test(rutaMedia) || /\.(mp4|webm|ogg)$/i.test(rutaMedia);
+                const mediaTag = esVideo
+                    ? `<video src="${rutaMedia}" autoplay loop muted playsinline class="w-full h-full object-cover"></video>`
+                    : `<img src="${rutaMedia}" alt="${c.nombre}" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='video/default.jpeg';">`;
+
+                return `
+                    <div class="glass p-8 rounded-[3rem] border border-white/5 hover:border-indigo-500/30 transition-all duration-500 group overflow-hidden flex flex-col justify-between h-[480px] relative text-center">
+                        <!-- IMAGEN O VIDEO DE FONDO -->
+                        <div class="absolute inset-0 w-full h-full z-0 opacity-0 group-hover:opacity-75 transition-opacity duration-500 ease-in-out pointer-events-none">
+                            ${mediaTag}
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#0a0f1a] via-[#0a0f1a]/60 to-transparent"></div>
+                        </div>
+
+                        <!-- CONTENIDO DE TEXTO -->
+                        <div class="relative z-10 flex-1 flex flex-col justify-center items-center h-full transition-all duration-500 ease-in-out transform group-hover:opacity-0 group-hover:-translate-y-4 pointer-events-none pb-12">
+                            <div class="flex items-center justify-center gap-2 mb-4 bg-white/5 px-4 py-1.5 rounded-full border border-white/5">
+                                <span class="text-slate-400 text-[10px] font-black uppercase tracking-widest italic">INVERSIÓN:</span>
+                                <span class="text-2xl font-black text-white">$${c.precio}</span>
+                            </div>
+                            
+                            <h3 class="text-3xl font-black italic uppercase text-white mb-2 leading-tight max-w-sm">${c.nombre}</h3>
+                            <p class="text-slate-500 text-xs font-bold uppercase mb-6"><i class="fa-solid fa-user-tie mr-2"></i>Prof: ${c.profesor}</p>
+                            
+                            <div class="space-y-2 flex flex-col items-center justify-center">
+                                <div class="flex items-center gap-2 text-[10px] font-bold uppercase italic text-rose-500">
+                                    <i class="fa-solid fa-clock"></i> Cierre de Inscripción: ${c.limite}
+                                </div>
+                                <div class="flex items-center gap-2 text-[10px] font-bold uppercase italic text-emerald-500">
+                                    <i class="fa-solid fa-calendar-check"></i> Inicio de Clases: ${c.inicio}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BOTÓN DE INSCRIPCIÓN -->
+                        <div class="absolute bottom-8 left-8 right-8 z-20 pointer-events-auto">
+                            <button onclick="abrirRegistroPublico(${c.id})" class="w-full py-4 bg-white/5 border border-white/10 rounded-2xl font-black text-white uppercase text-[10px] tracking-widest group-hover:bg-indigo-600 group-hover:border-indigo-500 transition-all duration-300 cursor-pointer">
+                                Iniciar Inscripción
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function abrirRegistroPublico(cursoId) {
+            sincronizarCoreLocal();
+            cursoParaInscribir = iuditecDB.cursos.find(c => String(c.id) === String(cursoId));
+            if (!cursoParaInscribir) {
+                alert("No se encontró el curso seleccionado en el Core.");
+                return;
+            }
+            document.getElementById('curso-seleccionado-label').innerText = cursoParaInscribir.nombre;
+            document.getElementById('reg-precio').innerText = `$${cursoParaInscribir.precio}`;
+            
+            regresarPaso1();
+            
+            document.getElementById('reg-nombre').value = "";
+            document.getElementById('reg-cedula').value = "";
+            document.getElementById('reg-telefono').value = "";
+            document.getElementById('reg-email').value = "";
+            document.getElementById('reg-banco-origen').value = "";
+            document.getElementById('reg-referencia').value = "";
+            document.getElementById('reg-comprobante').value = "";
+            
+            document.getElementById('icon-upload').className = "fa-solid fa-cloud-arrow-up text-lg text-slate-500 group-hover:text-emerald-400 transition-colors mb-0.5";
+            document.getElementById('text-upload').innerText = "Seleccionar Imagen";
+            document.getElementById('text-upload').classList.remove('text-emerald-400');
+
+            document.getElementById('modal-publico').classList.remove('hidden');
+        }
+
+        function cerrarModalPublico() {
+            document.getElementById('modal-publico').classList.add('hidden');
+        }
+
+        function procesarPaso1() {
+            const nombre = document.getElementById('reg-nombre').value.trim();
+            const cedula = document.getElementById('reg-cedula').value.trim();
+            const telefono = document.getElementById('reg-telefono').value.trim();
+            const email = document.getElementById('reg-email').value.trim();
+
+            if (nombre === "" || cedula === "" || telefono === "" || email === "") {
+                alert("Por favor, completa todos tus datos personales para continuar.");
+                return;
+            }
+            
+            document.getElementById('pago-paso-1').classList.add('hidden');
+            document.getElementById('pago-paso-2').classList.remove('hidden');
+        }
+
+        function regresarPaso1() {
+            document.getElementById('pago-paso-2').classList.add('hidden');
+            document.getElementById('pago-paso-1').classList.remove('hidden');
+        }
+
+        function validarArchivo(input) {
+            if (input.files && input.files[0]) {
+                document.getElementById('icon-upload').className = "fa-solid fa-circle-check text-lg text-emerald-400 animate-bounce mb-0.5";
+                document.getElementById('text-upload').innerText = "Imagen Cargada Exitosamente";
+                document.getElementById('text-upload').classList.add('text-emerald-400');
+            }
+        }
+
+        function confirmarAutoInscripcion() {
+            const nombre = document.getElementById('reg-nombre').value.trim();
+            const cedula = document.getElementById('reg-cedula').value.trim();
+            const telefono = document.getElementById('reg-telefono').value.trim();
+            const email = document.getElementById('reg-email').value.trim();
+            const bancoOrigen = document.getElementById('reg-banco-origen').value;
+            const referencia = document.getElementById('reg-referencia').value.trim();
+            const comprobanteFile = document.getElementById('reg-comprobante').files[0];
+
+            if (nombre === "" || cedula === "" || telefono === "" || email === "") {
+                alert("Por favor, completa tus datos personales en el Paso 1.");
+                return;
+            }
+            if (!bancoOrigen || referencia === "") {
+                alert("ERROR: El Banco de Origen y el Número de Referencia son obligatorios para convalidar el pago.");
+                return;
+            }
+            if (!comprobanteFile) {
+                alert("ERROR CRÍTICO: Debe adjuntar la imagen de soporte de la transferencia.");
+                return;
+            }
+
+            const msnConfirmacion = `¿Deseas confirmar la preinscripción con estos datos?
+
+Curso: ${cursoParaInscribir.nombre}
+Cédula: ${cedula}
+Banco: ${bancoOrigen}
+Referencia: ${referencia}`;
+            if (!confirm(msnConfirmacion)) {
+                return;
+            }
+
+            cerrarModalPublico();
+
+            coreUploadFile(comprobanteFile).then(async function(comprobanteUrl) {
+                const nuevoAlumno = {
+                    id: 'IUD-' + Math.floor(Math.random() * 9000 + 1000),
+                    nombre: nombre,
+                    cedula: cedula,
+                    telefono: telefono,
+                    email: email,
+                    cursoNombre: cursoParaInscribir.nombre,
+                    cursoId: cursoParaInscribir.id || Date.now(),
+                    prof: cursoParaInscribir.profesor,
+                    pago: cursoParaInscribir.precio,
+                    descPct: 0,
+                    avance: 0,
+                    bancoOrigen: bancoOrigen,
+                    referenciaBancaria: referencia,
+                    comprobantePago: comprobanteUrl
+                };
+
+                const registroExitoso = await coreAddAlumno(nuevoAlumno);
+                if (registroExitoso) {
+                    setTimeout(() => {
+                        alert(`¡PREINSCRIPCIÓN EXITOSA!
+
+Hola ${nombre}, tu solicitud para el curso "${cursoParaInscribir.nombre}" ha sido guardada en el servidor.
+
+Tu ID de acceso asignado es: ${nuevoAlumno.id}
+El departamento de administración convalidará tu pago a la brevedad.`);
+                    }, 100);
+                }
+            });
+        }
+
+        // =================================================================
+        // 🤖 ÁRBOL DE DECISIONES IUDIBOT (CONECTADO DINÁMICAMENTE AL MASTER)
+        // =================================================================
+        function toggleChatbot() {
+            const chatWindow = document.getElementById('wrapper-chatbot');
+            const icon = document.getElementById('chat-icon-state');
+            const logs = document.getElementById('chatbot-logs');
+            
+            chatWindow.classList.toggle('hidden');
+            
+            if (chatWindow.classList.contains('hidden')) {
+                icon.className = "fa-solid fa-comment-dots text-white text-xl";
+                logs.innerHTML = `
+                    <div class="flex items-start gap-2 max-w-[85%] mb-4">
+                        <div class="p-3 bg-slate-100 border border-slate-200 rounded-2xl rounded-tl-none text-xs text-slate-700 leading-relaxed font-medium">
+                            ¡Un cordial saludo de parte del equipo de <strong>IUDITEC</strong>! 🎓<br><br>
+                            Estamos felices de tenerte por aquí. ¿Te interesaría saber más de nosotros?
+                        </div>
+                    </div>
+                    <div id="iuditec-decision-block" class="flex flex-col gap-2 mt-2 max-w-[85%]">
+                        <button onclick="procesarDecisionArbol('si')" class="w-full py-2.5 px-4 bg-indigo-600 hover:bg-indigo-700 rounded-xl text-left text-xs font-bold text-white transition-all duration-300 cursor-pointer shadow-sm">
+                            🟢 Sí, me interesa
+                        </button>
+                        <button onclick="procesarDecisionArbol('no')" class="w-full py-2.5 px-4 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-xl text-left text-xs font-bold text-slate-600 transition-all duration-300 cursor-pointer">
+                            🔴 No, gracias
+                        </button>
+                    </div>
+                `;
+            } else {
+                icon.className = "fa-solid fa-xmark text-white text-xl";
+                setTimeout(() => { logs.scrollTop = logs.scrollHeight; }, 100);
+            }
+        }
+
+        function triggerQuickReply(textoText) {
+            document.getElementById('chatbot-input-text').value = textoText;
+            sendChatbotMsg();
+        }
+
+        function procesarDecisionArbol(opcion) {
+            const logs = document.getElementById('chatbot-logs');
+            const bloqueDecision = document.getElementById('iuditec-decision-block');
+            if (bloqueDecision) bloqueDecision.remove();
+
+            if (opcion === 'si') {
+                logs.innerHTML += `
+                    <div class="flex items-start gap-2 justify-end ml-auto max-w-[85%] mb-4">
+                        <div class="p-3 bg-indigo-600 text-white rounded-2xl rounded-tr-none text-xs leading-relaxed font-bold">
+                            Sí, me interesa
+                        </div>
+                    </div>
+                `;
+                setTimeout(() => {
+                    logs.innerHTML += `
+                        <div class="flex items-start gap-2 max-w-[85%] mb-4">
+                            <div class="p-3 bg-slate-100 border border-slate-200 rounded-2xl rounded-tl-none text-xs text-slate-700 leading-relaxed font-medium">
+                                ¡Excelente! Tengo estas tres opciones, que por lo general es lo que los usuarios más buscan en nuestra plataforma institucional:<br><br>
+                                👉 Elige una opción para desplegar la información inmediata:
+                            </div>
+                        </div>
+                        <div id="iuditec-menu-options" class="flex flex-col gap-2 mt-2 max-w-[85%] pb-4">
+                            <button onclick="triggerQuickReply('cursos')" class="w-full py-2.5 px-4 bg-white hover:bg-indigo-600 border border-slate-200 rounded-xl text-left text-xs font-black text-indigo-600 hover:text-white transition-all duration-300 cursor-pointer shadow-sm">
+                                📚 Ver Cursos y Oferta Académica
+                            </button>
+                            <button onclick="triggerQuickReply('becas')" class="w-full py-2.5 px-4 bg-white hover:bg-indigo-600 border border-slate-200 rounded-xl text-left text-xs font-black text-indigo-600 hover:text-white transition-all duration-300 cursor-pointer shadow-sm">
+                                🎓 Solicitar Información de Becas
+                            </button>
+                            <button onclick="triggerQuickReply('mi id')" class="w-full py-2.5 px-4 bg-white hover:bg-indigo-600 border border-slate-200 rounded-xl text-left text-xs font-black text-indigo-600 hover:text-white transition-all duration-300 cursor-pointer shadow-sm">
+                                🔑 Mi ID / Acceso Aula Virtual
+                            </button>
+                        </div>
+                    `;
+                    logs.scrollTop = logs.scrollHeight;
+                }, 300);
+            } else if (opcion === 'no') {
+                logs.innerHTML += `
+                    <div class="flex items-start gap-2 justify-end ml-auto max-w-[85%] mb-4">
+                        <div class="p-3 bg-slate-100 border border-slate-200 rounded-2xl rounded-tr-none text-xs leading-relaxed font-bold text-slate-600">
+                            No, gracias
+                        </div>
+                    </div>
+                `;
+                setTimeout(() => {
+                    inyectarBloqueGoogleIA(logs);
+                }, 300);
+            }
+        }
+
+        function inyectarBloqueGoogleIA(contenedorLogs) {
+            contenedorLogs.innerHTML += `
+                <div class="flex items-start gap-2 max-w-[85%] mb-4">
+                    <div class="p-3 bg-slate-100 border border-slate-200 rounded-2xl rounded-tl-none text-xs text-slate-700 leading-relaxed font-medium">
+                        ¡Comprendo perfectamente! En ese caso, puedes consultar cualquier tema general en el buscador o modo IA de Google:<br><br>
+                        🌐 <a href="https://www.google.com" target="_blank" rel="noopener noreferrer" class="text-indigo-600 font-bold underline hover:text-indigo-800">Ingresar a Google</a><br><br>
+                        Si en algún momento cambias de parecer y deseas ver nuestros cursos activos, escribe <strong class="text-slate-900">iuditec</strong> o <strong class="text-slate-900">cursos</strong> aquí abajo.
+                    </div>
+                </div>
+            `;
+            contenedorLogs.scrollTop = contenedorLogs.scrollHeight;
+        }
+
+        function renderTarjetasCursosEnChat() {
+            sincronizarCoreLocal();
+            const cursosActivos = iuditecDB.cursos || [];
+            if (cursosActivos.length === 0) {
+                return `<div class="p-3 bg-white rounded-xl border border-slate-200 text-[11px] text-slate-600 font-semibold">Actualmente no hay cursos abiertos registrados desde el panel Master.</div>`;
+            }
+
+            return cursosActivos.map((curso, idx) => {
+                const rutaMedia = obtenerRutaImagenCurso(curso, idx);
+                const esVideo = curso.mediaTipo === 'video' || /^data:video\//i.test(rutaMedia) || /\.(mp4|webm|ogg)$/i.test(rutaMedia);
+                const chatMediaTag = esVideo
+                    ? `<video src="${rutaMedia}" autoplay loop muted playsinline class="w-full h-full object-cover opacity-85 group-hover/item:scale-105 group-hover/item:opacity-100 transition-all duration-500"></video>`
+                    : `<img src="${rutaMedia}" alt="${curso.nombre}" class="w-full h-full object-cover opacity-85 group-hover/item:scale-105 group-hover/item:opacity-100 transition-all duration-500" onerror="this.onerror=null;this.src='video/default.jpeg';">`;
+                return `
+                    <div onclick="toggleChatbot(); abrirRegistroPublico(${curso.id});" class="mb-3 bg-white rounded-2xl border border-slate-200 overflow-hidden text-left cursor-pointer hover:border-indigo-500/60 transition-all duration-300 shadow-sm group/item w-full">
+                        <div class="w-full h-24 overflow-hidden bg-slate-950 relative">
+                            ${chatMediaTag}
+                            <div class="absolute inset-0 bg-gradient-to-t from-white via-white/10 to-transparent"></div>
+                        </div>
+                        <div class="p-3.5 text-[10px] text-slate-500 space-y-1">
+                            <strong class="text-slate-800 uppercase block text-xs tracking-tight mb-1 group-hover/item:text-indigo-600 transition-colors">🎓 ${curso.nombre}</strong>
+                            <p class="flex items-center gap-1.5"><i class="fa-solid fa-user-tie text-slate-400 w-3.5 text-center"></i> Facilitador: <span class="text-indigo-600 font-bold">${curso.profesor}</span></p>
+                            <p class="flex items-center gap-1.5"><i class="fa-solid fa-clock text-slate-400 w-3.5 text-center"></i> Cierre: <span class="text-rose-600 font-bold">${curso.limite}</span></p>
+                            <p class="flex items-center gap-1.5"><i class="fa-solid fa-calendar-check text-slate-400 w-3.5 text-center"></i> Inicio: <span class="text-emerald-600 font-bold">${curso.inicio}</span></p>
+                            <p class="flex items-center gap-1.5 border-t border-slate-100 pt-1.5 mt-1.5"><i class="fa-solid fa-dollar-sign text-slate-400 w-3.5 text-center"></i> Inversión: <span class="text-slate-900 font-black text-sm">$${curso.precio} USD</span></p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function sendChatbotMsg() {
+            const input = document.getElementById('chatbot-input-text');
+            const mensajeUsuario = input.value.trim();
+            if (mensajeUsuario === "") return;
+
+            const logs = document.getElementById('chatbot-logs');
+
+            const userBubble = `
+                <div class="flex items-start gap-2 justify-end ml-auto max-w-[85%] mb-4">
+                    <div class="p-3 bg-indigo-600 text-white rounded-2xl rounded-tr-none text-xs leading-relaxed font-bold">
+                        ${mensajeUsuario}
+                    </div>
+                </div>
+            `;
+            logs.innerHTML += userBubble;
+            input.value = "";
+            logs.scrollTop = logs.scrollHeight;
+
+            const msgClean = mensajeUsuario.toLowerCase();
+
+            if (msgClean === 'iuditec' || msgClean.includes('iuditec')) {
+                setTimeout(() => {
+                    logs.innerHTML = `
+                        <div class="flex items-start gap-2 max-w-[85%] mb-4">
+                            <div class="p-3 bg-slate-100 border border-slate-200 rounded-2xl rounded-tl-none text-xs text-slate-700 leading-relaxed font-medium">
+                                ¡Hola de nuevo! Reiniciando asistente virtual de <strong>IUDITEC</strong>. 🎓<br><br>
+                                ¿Te interesaría saber más de nosotros?
+                            </div>
+                        </div>
+                        <div id="iuditec-decision-block" class="flex flex-col gap-2 mt-2 max-w-[85%]">
+                            <button onclick="procesarDecisionArbol('si')" class="w-full py-2.5 px-4 bg-indigo-600 hover:bg-indigo-700 rounded-xl text-left text-xs font-bold text-white transition-all duration-300 cursor-pointer shadow-sm">
+                                🟢 Sí, me interesa
+                            </button>
+                            <button onclick="procesarDecisionArbol('no')" class="w-full py-2.5 px-4 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-xl text-left text-xs font-bold text-slate-600 transition-all duration-300 cursor-pointer">
+                                🔴 No, gracias
+                            </button>
+                        </div>
+                    `;
+                    logs.scrollTop = logs.scrollHeight;
+                }, 300);
+                return;
+            }
+
+            if (msgClean.includes('curso') || msgClean.includes('oferta') || msgClean.includes('estudiar')) {
+                setTimeout(() => {
+                    const tarjetasHTML = renderTarjetasCursosEnChat();
+                    const total = (iuditecDB.cursos || []).length;
+                    const encabezado = total > 0
+                        ? `Tenemos <strong>${total}</strong> ${total === 1 ? 'programa académico activo' : 'programas académicos activos'} sincronizados desde el sistema:<br><br><strong>Haz clic sobre la tarjeta para abrir el registro inmediato:</strong><br><br>`
+                        : '';
+                    logs.innerHTML += `
+                        <div class="flex items-start gap-2 max-w-[92%] w-full mb-4">
+                            <div class="p-3 bg-slate-100 border border-slate-200 rounded-2xl rounded-tl-none text-xs text-slate-700 leading-relaxed font-medium w-full">
+                                ${encabezado}${tarjetasHTML}
+                            </div>
+                        </div>
+                    `;
+                    logs.scrollTop = logs.scrollHeight;
+                }, 300);
+            } else if (msgClean.includes('beca') || msgClean.includes('descuento') || msgClean.includes('presupuesto')) {
+                setTimeout(() => {
+                    logs.innerHTML += `
+                        <div class="flex items-start gap-2 max-w-[85%] w-full mb-4">
+                            <div class="p-3 bg-slate-100 border border-slate-200 rounded-2xl rounded-tl-none text-xs text-slate-700 leading-relaxed font-medium w-full">
+                                ¡Excelente iniciativa! En <strong>IUDITEC</strong> contamos con un sistema de convalidación de becas parciales para perfiles seleccionados. Puedes iniciar tu solicitud en cualquiera de nuestros cursos o escribirnos directamente por WhatsApp.
+                            </div>
+                        </div>
+                    `;
+                    logs.scrollTop = logs.scrollHeight;
+                }, 300);
+            } else if (msgClean.includes('aula') || msgClean.includes('ingresar') || msgClean.includes('id') || msgClean.includes('perfil')) {
+                setTimeout(() => {
+                    logs.innerHTML += `
+                        <div class="flex items-start gap-2 max-w-[85%] w-full mb-4">
+                            <div class="p-3 bg-slate-100 border border-slate-200 rounded-2xl rounded-tl-none text-xs text-slate-700 leading-relaxed font-medium w-full">
+                                Para ingresar a tu entorno virtual, haz clic en el acceso <strong>'Alumno'</strong> en la barra de navegación superior con tu ID asignado (Ej: IUD-4825).
+                            </div>
+                        </div>
+                    `;
+                    logs.scrollTop = logs.scrollHeight;
+                }, 300);
+            } else {
+                setTimeout(() => {
+                    inyectarBloqueGoogleIA(logs);
+                }, 300);
+            }
+        }
+
+        // Sincronización automática cuando se crea o edita un curso en master.html en otra pestaña
+        window.addEventListener('storage', function(e) {
+            if (e.key === CORE_KEY) {
+                renderOfertaLanding();
+            }
+        });
+
+        window.addEventListener('iuditec:db-updated', function() {
+            renderOfertaLanding();
+        });
+
+        document.addEventListener('DOMContentLoaded', async function() {
+            renderOfertaLanding();
+            if (window.coreReadyPromise) {
+                await window.coreReadyPromise;
+                renderOfertaLanding();
+            }
+        });
+        renderOfertaLanding();
+    </script>
+</body>
+</html>

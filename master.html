@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IUDITEC 2026 | Sistema Core Master Control</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+        
+        :root { --indigo: #6366f1; --red-core: #ef4444; }
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background: radial-gradient(circle at top right, #1e1b4b, #000000); 
+            color: #e2e8f0; 
+            overflow: hidden; 
+            height: 100vh;
+        }
+
+        .glass { background: rgba(255, 255, 255, 0.02); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.05); }
+
+        /* SELECTORES DESLIZANTES */
+        .sliding-container { position: relative; display: flex; background: rgba(255, 255, 255, 0.03); border-radius: 99px; padding: 4px; border: 1px solid rgba(255, 255, 255, 0.05); width: fit-content; }
+        .slider-base { position: absolute; height: calc(100% - 8px); background: var(--indigo); border-radius: 99px; box-shadow: 0 0 15px rgba(99, 102, 241, 0.4); transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55); z-index: 0; }
+        .btn-tab { position: relative; width: 140px; padding: 10px 0; font-size: 9px; font-weight: 800; color: rgba(255, 255, 255, 0.3); text-align: center; z-index: 1; cursor: pointer; text-transform: uppercase; }
+        .btn-active { color: white !important; transition: 0.3s; }
+
+        .nav-item.active { border-left: 3px solid var(--indigo); background: linear-gradient(90deg, rgba(99, 102, 241, 0.1) 0%, transparent); color: white; }
+        .nav-item:hover { background: linear-gradient(90deg, rgba(99, 102, 241, 0.2) 0%, transparent 100%); border-left: 4px solid #6366f1; }
+        
+        .hidden { display: none !important; }
+
+        /* INPUTS CON LETRAS NEGRAS */
+        input, select, option { color: #000 !important; font-weight: 700 !important; background: #fff !important; outline: none; border-radius: 12px; border: none; padding: 0.75rem 1rem; }
+        input::placeholder { color: #999; font-weight: 400; }
+
+        /* ESTILOS DE IMPRESIÓN */
+        @media print {
+            body { background: white !important; color: black !important; overflow: visible !important; }
+            aside, header, .sliding-container, button, .no-print, #login-screen { display: none !important; }
+            main { padding: 0 !important; margin: 0 !important; width: 100% !important; }
+            .glass { background: white !important; border: 1px solid #ddd !important; backdrop-filter: none !important; box-shadow: none !important; color: black !important; }
+            .print-header { display: block !important; text-align: center; margin-bottom: 20px; border-bottom: 2px solid black; padding-bottom: 10px; }
+            .print-area { display: block !important; }
+            table { width: 100%; border-collapse: collapse; margin-top: 20px; border: 1px solid black; }
+            th, td { border: 1px solid #000; padding: 10px; text-align: left; color: black !important; font-size: 11px; }
+            .text-indigo-400, .text-indigo-500 { color: black !important; }
+        }
+        .print-header { display: none; }
+        .print-area { display: none; }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+    </style>
+</head>
+<body class="flex">
+
+    <!-- LOGIN SCREEN -->
+    <section id="login-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-black">
+        <div class="glass p-12 rounded-[3rem] w-full max-w-[380px] text-center border-indigo-500/20 relative overflow-hidden">
+            <div class="absolute -top-24 -right-24 w-48 h-48 bg-indigo-600/10 blur-[80px]"></div>
+            <div class="mb-10">
+                <div class="flex flex-col items-center justify-center group cursor-pointer">
+                    <div class="relative flex items-center justify-center w-16 h-16 bg-indigo-600 rounded-2xl shadow-lg shadow-indigo-500/50 transition-all duration-300 group-hover:scale-105 group-hover:shadow-indigo-500/70 mb-3">
+                        <i class="fas fa-microchip text-3xl text-white"></i>
+                    </div>
+                    <h1 class="text-3xl font-black tracking-tight text-white uppercase italic">
+                        IUDI<span class="text-indigo-400 not-italic">TEC</span>
+                    </h1>
+                    <span class="text-[10px] tracking-[0.3em] text-indigo-400 font-medium uppercase mt-1">
+                        Innovation & Tech
+                    </span>
+                </div>
+                <h2 class="text-2xl font-black italic uppercase tracking-tighter text-white mt-4">Master Access</h2>
+                <p class="text-slate-500 text-[9px] font-bold uppercase tracking-[0.3em]">IUDITEC CORE 2026</p>
+            </div>
+            <form onsubmit="handleLogin(event)" class="space-y-4">
+                <input type="text" id="user" placeholder="USUARIO" required class="w-full p-4">
+                <input type="password" id="pass" placeholder="PASSWORD" required class="w-full p-4">
+                <button type="submit" class="w-full bg-indigo-600 p-4 rounded-2xl font-black text-white uppercase tracking-widest shadow-lg shadow-indigo-500/30 hover:scale-[1.02] transition active:scale-95">Iniciar Sesión</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="w-72 glass h-screen p-8 flex flex-col no-print hidden">
+        <div class="mb-10">
+            <div class="flex flex-col items-center justify-center group cursor-pointer">
+                <div class="relative flex items-center justify-center w-16 h-16 bg-indigo-600 rounded-2xl shadow-lg shadow-indigo-500/50 transition-all duration-300 group-hover:scale-105 group-hover:shadow-indigo-500/70 mb-3">
+                    <i class="fas fa-microchip text-3xl text-white"></i>
+                </div>
+                <h1 class="text-3xl font-black tracking-tight text-white uppercase italic">
+                    IUDI<span class="text-indigo-400 not-italic">TEC</span>
+                </h1>
+                <span class="text-[10px] tracking-[0.3em] text-indigo-400 font-medium uppercase mt-1">
+                    Innovation & Tech
+                </span>
+            </div>
+        </div>
+
+        <nav class="flex-1 space-y-2">
+            <div onclick="switchTab('tab-cursos')" id="nav-cursos" class="nav-item active p-4 rounded-xl flex items-center gap-3 cursor-pointer font-bold text-sm">
+                <i class="fa-solid fa-microchip"></i> Gestión de Cursos
+            </div>
+            <div onclick="switchTab('tab-alumnos')" id="nav-alumnos" class="nav-item p-4 rounded-xl flex items-center gap-3 cursor-pointer font-bold text-sm text-slate-400">
+                <i class="fa-solid fa-user-graduate"></i> Inscripciones
+            </div>
+            <a href="index.html" target="_blank" class="nav-item p-4 rounded-xl flex items-center gap-3 cursor-pointer font-bold text-sm text-emerald-400">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Ver Landing Pública
+            </a>
+        </nav>
+
+        <button onclick="coreResetSystem()" class="text-[10px] font-black text-rose-500 uppercase tracking-widest text-left mb-6 hover:opacity-50 italic">
+            <i class="fa-solid fa-triangle-exclamation mr-2"></i> Purgar Núcleo
+        </button>
+        <button onclick="cerrarSesionMaster()" class="bg-white/5 border border-white/10 p-4 rounded-2xl text-xs font-black uppercase text-slate-400 hover:bg-rose-600 hover:text-white transition">
+            <i class="fa-solid fa-power-off mr-2"></i> Salida Máster
+        </button>
+    </aside>
+
+    <!-- MAIN -->
+    <main id="main-content" class="flex-1 h-screen overflow-y-auto p-12 hidden relative">
+        
+        <!-- PESTAÑA CURSOS -->
+        <section id="tab-cursos" class="no-print">
+            <header class="flex justify-between items-center mb-16">
+                <div>
+                    <h1 class="text-5xl font-black italic uppercase tracking-tighter">Oferta <span class="text-indigo-500 italic">Académica</span></h1>
+                    <div class="flex items-center gap-2 text-[10px] font-bold text-slate-500 uppercase tracking-widest mt-2">
+                        <span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span> Sistema Operativo Live
+                    </div>
+                </div>
+
+                <div class="sliding-container">
+                    <div id="slider" class="slider-base w-[140px]"></div>
+                    <div onclick="moveSlider(0, this)" class="btn-tab btn-active">Programas</div>
+                    <div onclick="moveSlider(140, this)" class="btn-tab">Archivo</div>
+                </div>
+            </header>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12" id="grid-cursos"></div>
+            
+            <button onclick="toggleModal('modal-curso')" class="bg-indigo-600 px-10 py-4 rounded-2xl font-black uppercase text-xs tracking-widest shadow-xl shadow-indigo-500/20 hover:scale-105 transition">+ Definir Nuevo Módulo</button>
+        </section>
+
+        <!-- PESTAÑA ALUMNOS -->
+        <section id="tab-alumnos" class="hidden no-print">
+            <header class="flex justify-between items-center mb-12">
+                <h1 class="text-5xl font-black italic uppercase tracking-tighter text-indigo-500">Alumnos</h1>
+                <button onclick="verificarCursos()" class="bg-indigo-600 px-8 py-3 rounded-2xl text-[10px] font-black uppercase tracking-widest shadow-lg">+ Inscribir</button>
+            </header>
+            <div class="glass rounded-[2.5rem] overflow-hidden border border-white/5">
+                <table id="tabla-alumnos" class="w-full text-left italic font-bold">
+                    <thead class="bg-white/5 text-[9px] font-black uppercase text-slate-500 tracking-wider">
+                        <tr>
+                            <th class="px-3 py-4">ID CORE</th>
+                            <th class="px-3 py-4">Estudiante</th>
+                            <th class="px-3 py-4 text-left">Documento / Contacto</th>
+                            <th class="px-3 py-4 text-left">Curso / Docente</th>
+                            <th class="px-3 py-4">Inversión</th>
+                            <th class="px-3 py-4 text-center">Comprobante</th>
+                            <th class="px-3 py-4 text-right">Comando</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lista-alumnos" class="divide-y divide-white/5 text-sm"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ACTA IMPRIMIBLE -->
+        <div id="acta-impresion" class="print-area text-black font-serif">
+            <div class="print-header">
+                <h1 class="text-2xl font-black uppercase">INSTITUTO VIRTUAL IUDITEC</h1>
+                <h2 class="text-lg font-bold italic uppercase border-b-2 border-black inline-block">Acta Definitiva de Control de Estudios</h2>
+            </div>
+            <div class="grid grid-cols-2 gap-4 mb-8 text-[11px] uppercase font-bold border-b border-black pb-4 mt-8">
+                <div>
+                    <p>CURSO: <span id="p-curso"></span></p>
+                    <p>FACILITADOR: <span id="p-prof"></span></p>
+                </div>
+                <div class="text-right">
+                    <p>INICIO: <span id="p-inicio"></span></p>
+                    <p>CIERRE: <span id="p-cierre"></span></p>
+                </div>
+            </div>
+            <table id="p-tabla" class="w-full"></table>
+            <div class="mt-32 flex justify-around text-center font-bold uppercase text-[9px]">
+                <div class="border-t border-black w-48 pt-2">Firma del Docente</div>
+                <div class="border-t border-black w-48 pt-2">Sello Iuditec</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- MODAL CREAR CURSO -->
+    <div id="modal-curso" class="fixed inset-0 bg-black/95 backdrop-blur-md hidden flex items-center justify-center p-6 z-50 no-print">
+        <div class="glass p-10 rounded-[3rem] w-full max-w-xl border border-indigo-500/20 font-bold italic max-h-[90vh] overflow-y-auto">
+            <h3 class="text-2xl font-black mb-6 italic uppercase border-l-4 border-indigo-500 pl-4 text-white">Configurar Módulo</h3>
+            <div class="grid grid-cols-2 gap-4">
+                <input id="cn" type="text" placeholder="Nombre del Módulo">
+                <input id="cp" type="text" placeholder="Nombre Facilitador">
+                <input id="pr" type="number" placeholder="Inversión USD">
+                <input id="cimg" type="text" placeholder="Ruta o URL opcional (Ej: video/imagen1.jpeg)">
+                
+                <div class="col-span-2 space-y-1">
+                    <label class="text-[9px] text-slate-400 block uppercase tracking-widest">Seleccionar Imagen o Video desde tu PC</label>
+                    <label for="cfile" class="flex items-center justify-between w-full p-3.5 rounded-xl bg-white/5 border border-dashed border-indigo-400/40 hover:border-indigo-400 hover:bg-white/10 cursor-pointer transition">
+                        <span id="cfile-label" class="text-xs text-slate-300 truncate"><i class="fa-solid fa-folder-open text-indigo-400 mr-2"></i>Buscar archivo en tu equipo (JPG, PNG, WEBP, MP4)...</span>
+                        <span class="bg-indigo-600 text-white text-[9px] font-black uppercase px-3 py-1.5 rounded-lg tracking-wider shrink-0 ml-2">Examinar</span>
+                    </label>
+                    <input id="cfile" type="file" accept="image/*,video/*" class="hidden" onchange="previsualizarMediaCurso(this)">
+                    <div id="cfile-preview" class="hidden mt-2 rounded-xl overflow-hidden border border-white/10 bg-black/40 p-2 flex items-center gap-3">
+                        <img id="cfile-preview-img" class="hidden w-16 h-12 object-cover rounded-lg" alt="Vista previa">
+                        <video id="cfile-preview-vid" class="hidden w-16 h-12 object-cover rounded-lg" muted></video>
+                        <div class="flex-1 min-w-0">
+                            <p id="cfile-preview-name" class="text-[11px] text-emerald-400 truncate"></p>
+                            <p class="text-[9px] text-slate-400 uppercase">Archivo listo para sincronizar con el Inicio</p>
+                        </div>
+                        <button type="button" onclick="limpiarMediaCurso()" class="text-rose-400 hover:text-rose-300 text-xs px-2"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                </div>
+
+                <div class="space-y-1"><label class="text-[9px] text-slate-500 block">LÍMITE INSCRIPCIÓN</label><input id="fl" type="date" class="w-full"></div>
+                <div class="space-y-1"><label class="text-[9px] text-slate-500 block">FECHA INICIO</label><input id="fi" type="date" class="w-full"></div>
+                <div class="space-y-1 col-span-2"><label class="text-[9px] text-slate-500 block">FECHA CIERRE</label><input id="fc" type="date" class="w-full"></div>
+            </div>
+            <button onclick="guardarC()" class="w-full bg-emerald-600 p-4 mt-6 rounded-2xl font-black text-white italic shadow-lg hover:bg-emerald-500 transition">ACTIVAR MÓDULO</button>
+            <button onclick="toggleModal('modal-curso')" class="w-full text-slate-500 mt-4 text-[10px] font-black uppercase">Cancelar</button>
+        </div>
+    </div>
+
+    <!-- MODAL INSCRIBIR ALUMNO -->
+    <div id="modal-a" class="fixed inset-0 bg-black/95 backdrop-blur-md hidden flex items-center justify-center p-6 z-50 no-print">
+        <div class="glass p-12 rounded-[3rem] w-96 border border-indigo-500/20 text-center font-bold italic">
+            <h3 class="text-2xl font-black mb-6 uppercase text-indigo-500">Inscripción</h3>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-[8px] font-black uppercase text-slate-500 tracking-widest mb-1 text-left">Estudiante</label>
+                    <input id="an" type="text" placeholder="Nombre Alumno" class="w-full">
+                </div>
+                
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[8px] font-black uppercase text-slate-500 tracking-widest mb-1 text-left">Cédula</label>
+                        <input id="aced" type="text" placeholder="Ej: 26145821" class="w-full" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                    </div>
+                    <div>
+                        <label class="block text-[8px] font-black uppercase text-slate-500 tracking-widest mb-1 text-left">Teléfono</label>
+                        <input id="atel" type="text" placeholder="Ej: 04125825412" class="w-full" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-[8px] font-black uppercase text-slate-500 tracking-widest mb-1 text-left">Módulo Académico</label>
+                    <select id="as_select" class="w-full p-3 font-bold text-xs"></select>
+                </div>
+                
+                <div>
+                    <label class="block text-[8px] font-black uppercase text-slate-500 tracking-widest mb-1 text-left">Beca de Descuento</label>
+                    <select id="ad_select" class="text-indigo-600 font-black w-full p-3 text-xs">
+                        <option value="0">0% Descuento</option>
+                        <option value="15">15%</option>
+                        <option value="25">25%</option>
+                        <option value="50">50%</option>
+                    </select>
+                </div>
+                
+                <button onclick="guardarA()" class="w-full bg-indigo-600 p-4 rounded-2xl font-black text-white mt-4 shadow-lg shadow-indigo-500/40 tracking-widest transition">CONFIRMAR</button>
+                <button onclick="toggleModal('modal-a')" class="w-full text-slate-500 mt-4 text-[10px] font-black uppercase">Volver</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL COMPROBANTE -->
+    <div id="modal-comprobante" class="fixed inset-0 bg-black/95 backdrop-blur-md hidden flex items-center justify-center p-6 z-50 no-print" onclick="cerrarComprobante()">
+        <div class="glass p-12 rounded-[3rem] w-full max-w-md border border-indigo-500/20 text-center font-bold italic relative" onclick="event.stopPropagation()">
+            <h3 id="comp-alumno-title" class="text-2xl font-black mb-6 uppercase text-indigo-500 tracking-tighter">Comprobante de Pago</h3>
+            <div class="bg-black/40 p-4 rounded-2xl border border-white/5 flex items-center justify-center max-h-[50vh] overflow-hidden">
+                <img id="comp-img-target" src="" alt="Capture de Transferencia" class="max-w-full max-h-[45vh] rounded-xl object-contain shadow-2xl">
+            </div>
+            <button onclick="cerrarComprobante()" class="w-full bg-indigo-600 p-4 mt-8 rounded-2xl font-black text-white uppercase tracking-widest text-xs shadow-lg shadow-indigo-500/40 transition">Regresar al Panel</button>
+        </div>
+    </div>
+    
+    <script src="core_engine.js"></script>
+    <script>
+        async function handleLogin(e) {
+            e.preventDefault();
+            if (document.getElementById('user').value === 'master' && document.getElementById('pass').value === 'master') {
+                await syncFromServer();
+                document.getElementById('login-screen').classList.add('hidden');
+                document.getElementById('sidebar').classList.remove('hidden');
+                document.getElementById('main-content').classList.remove('hidden');
+                updateUI();
+            } else {
+                alert("Error de Acceso");
+            }
+        }
+
+        function cerrarSesionMaster() {
+            document.getElementById('user').value = '';
+            document.getElementById('pass').value = '';
+            document.getElementById('sidebar').classList.add('hidden');
+            document.getElementById('main-content').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+        }
+
+        function moveSlider(pos, el) {
+            document.getElementById('slider').style.transform = `translateX(${pos}px)`;
+            document.querySelectorAll('.btn-tab').forEach(b => b.classList.remove('btn-active'));
+            el.classList.add('btn-active');
+        }
+
+        function switchTab(id) {
+            document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active', 'text-white'));
+            const navEl = document.getElementById('nav-' + id.split('-')[1]);
+            if (navEl) navEl.classList.add('active', 'text-white');
+        }
+
+        function toggleModal(id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.toggle('hidden');
+        }
+
+        let mediaCursoFileObj = null;
+        let mediaCursoObjectUrl = "";
+        let mediaCursoTipo = "";
+        let mediaCursoNombreArchivo = "";
+
+        function previsualizarMediaCurso(input) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+
+            if (mediaCursoObjectUrl) {
+                URL.revokeObjectURL(mediaCursoObjectUrl);
+            }
+
+            mediaCursoFileObj = file;
+            mediaCursoNombreArchivo = file.name;
+            mediaCursoTipo = file.type.startsWith('video/') ? 'video' : 'image';
+            mediaCursoObjectUrl = URL.createObjectURL(file);
+
+            document.getElementById('cfile-label').innerHTML = `<i class="fa-solid fa-check-circle text-emerald-400 mr-2"></i>${file.name}`;
+
+            const box = document.getElementById('cfile-preview');
+            const imgEl = document.getElementById('cfile-preview-img');
+            const vidEl = document.getElementById('cfile-preview-vid');
+            const nameEl = document.getElementById('cfile-preview-name');
+
+            box.classList.remove('hidden');
+            nameEl.innerText = `${file.name} (Listo para subir al servidor)`;
+
+            if (mediaCursoTipo === 'video') {
+                imgEl.classList.add('hidden');
+                vidEl.classList.remove('hidden');
+                vidEl.src = mediaCursoObjectUrl;
+            } else {
+                vidEl.classList.add('hidden');
+                vidEl.src = "";
+                imgEl.classList.remove('hidden');
+                imgEl.src = mediaCursoObjectUrl;
+            }
+        }
+
+        function limpiarMediaCurso() {
+            if (mediaCursoObjectUrl) {
+                URL.revokeObjectURL(mediaCursoObjectUrl);
+            }
+            mediaCursoFileObj = null;
+            mediaCursoObjectUrl = "";
+            mediaCursoTipo = "";
+            mediaCursoNombreArchivo = "";
+            const fileInput = document.getElementById('cfile');
+            if (fileInput) fileInput.value = "";
+            document.getElementById('cfile-label').innerHTML = `<i class="fa-solid fa-folder-open text-indigo-400 mr-2"></i>Buscar archivo en tu equipo (JPG, PNG, WEBP, MP4)...`;
+            document.getElementById('cfile-preview').classList.add('hidden');
+            document.getElementById('cfile-preview-img').src = "";
+            document.getElementById('cfile-preview-vid').src = "";
+        }
+
+        async function guardarC() {
+            const nombre = document.getElementById('cn').value.trim();
+            const profesor = document.getElementById('cp').value.trim();
+            const precio = document.getElementById('pr').value.trim();
+            const imagenTexto = document.getElementById('cimg').value.trim();
+            const limite = document.getElementById('fl').value;
+            const inicio = document.getElementById('fi').value;
+            const cierre = document.getElementById('fc').value;
+
+            if (nombre && profesor && precio && limite && inicio && cierre) {
+                const idx = iuditecDB.cursos.length + 1;
+                let mediaFinal = imagenTexto || `video/imagen${idx}.jpeg`;
+
+                if (mediaCursoFileObj) {
+                    const subidaUrl = await coreUploadFile(mediaCursoFileObj);
+                    if (subidaUrl) {
+                        mediaFinal = subidaUrl;
+                    }
+                }
+
+                const tipoFinal = mediaCursoFileObj
+                    ? mediaCursoTipo
+                    : (/\.(mp4|webm|ogg)$/i.test(mediaFinal) ? 'video' : 'image');
+
+                const val = {
+                    id: Date.now(),
+                    nombre: nombre,
+                    profesor: profesor,
+                    precio: precio,
+                    imagen: mediaFinal,
+                    mediaTipo: tipoFinal,
+                    mediaNombre: mediaCursoNombreArchivo || imagenTexto || `video/imagen${idx}.jpeg`,
+                    limite: limite,
+                    inicio: inicio,
+                    cierre: cierre
+                };
+                await coreAddCurso(val);
+
+                document.getElementById('cn').value = "";
+                document.getElementById('cp').value = "";
+                document.getElementById('pr').value = "";
+                document.getElementById('cimg').value = "";
+                document.getElementById('fl').value = "";
+                document.getElementById('fi').value = "";
+                document.getElementById('fc').value = "";
+                limpiarMediaCurso();
+                updateUI();
+                toggleModal('modal-curso');
+            } else {
+                alert("Faltan datos obligatorios del módulo.");
+            }
+        }
+
+        function verificarCursos() {
+            if (iuditecDB.cursos.length === 0) {
+                alert("ERROR: Inicia un curso primero.");
+                switchTab('tab-cursos');
+            } else {
+                document.getElementById('as_select').innerHTML = iuditecDB.cursos.map(c => `<option value="${c.id}">${c.nombre}</option>`).join('');
+                toggleModal('modal-a');
+            }
+        }
+
+        function guardarA() {
+            const nombre = document.getElementById('an').value.trim();
+            const cedula = document.getElementById('aced').value.trim();
+            const telefono = document.getElementById('atel').value.trim();
+            const cursoId = document.getElementById('as_select').value;
+            const desc = document.getElementById('ad_select').value;
+            
+            if (nombre && cedula && telefono && cursoId) {
+                const c = iuditecDB.cursos.find(x => String(x.id) === String(cursoId));
+                const pf = (c.precio - (c.precio * (desc / 100))).toFixed(2);
+                
+                coreAddAlumno({ 
+                    id: 'IUD-' + Math.floor(Math.random() * 9000 + 1000), 
+                    nombre: nombre, 
+                    cedula: cedula,
+                    telefono: telefono,
+                    cursoNombre: c.nombre, 
+                    cursoId: c.id, 
+                    prof: c.profesor, 
+                    pago: pf, 
+                    avance: 0,
+                    comprobantePago: null
+                });
+                
+                document.getElementById('an').value = "";
+                document.getElementById('aced').value = "";
+                document.getElementById('atel').value = "";
+                
+                updateUI(); 
+                toggleModal('modal-a'); 
+            } else { 
+                alert("ERROR: Todos los campos personales (Nombre, Cédula y Teléfono) son obligatorios."); 
+            }
+        }
+
+        function updateUI() {
+            const hasCursos = iuditecDB.cursos.length > 0;
+            document.getElementById('nav-alumnos').classList.toggle('opacity-30', !hasCursos);
+            document.getElementById('nav-alumnos').style.pointerEvents = hasCursos ? 'auto' : 'none';
+
+            document.getElementById('grid-cursos').innerHTML = iuditecDB.cursos.map((c, idx) => `
+                <div class="glass p-8 rounded-[2.5rem] border-t border-indigo-500/30">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-2xl font-black italic uppercase">${c.nombre}</h3>
+                            <p class="text-[10px] text-slate-400 mt-1"><i class="fa-solid ${c.mediaTipo === 'video' ? 'fa-video' : 'fa-image'} mr-1"></i> ${c.mediaNombre || (c.imagen && c.imagen.startsWith('data:') ? 'Archivo local adjunto' : (c.imagen || `video/imagen${idx + 1}.jpeg`))}</p>
+                        </div>
+                        <span class="text-indigo-400 font-bold italic">$${c.precio}</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 mb-6 text-[9px] font-black uppercase italic">
+                        <div class="p-3 glass rounded-2xl text-rose-500 text-center border border-rose-500/20">Límite:<br><span class="text-white">${c.limite}</span></div>
+                        <div class="p-3 glass rounded-2xl text-emerald-500 text-center border border-emerald-500/20">Inicio:<br><span class="text-white">${c.inicio}</span></div>
+                    </div>
+                    <div class="flex justify-between items-center text-xs font-bold text-slate-500 italic">
+                        <span>Prof: ${c.profesor}</span>
+                        <div class="flex gap-2">
+                            <button onclick="imprimirActa(${c.id})" class="bg-white/5 border border-white/10 px-4 py-2 rounded-xl hover:bg-white/10 text-[9px] text-white">Acta</button>
+                            <button onclick="eliminarC(${c.id})" class="text-rose-500 opacity-50 hover:opacity-100 transition text-[9px] uppercase">[ Purge ]</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            const tbody = document.getElementById('lista-alumnos');
+            if (tbody) {
+                tbody.innerHTML = iuditecDB.alumnos.map((a, i) => {
+                    const celdaComprobante = a.comprobantePago
+                        ? `<button onclick="verComprobante('${a.comprobantePago}', '${a.nombre.replace(/'/g, "\'")}')" class="text-indigo-400 opacity-70 hover:opacity-100 transition text-xs font-black uppercase tracking-wider italic"><i class="fa-solid fa-eye mr-1.5"></i>Ver</button>`
+                        : `<span class="text-slate-600 text-[10px] font-bold uppercase tracking-widest italic">Sin soporte</span>`;
+
+                    return `
+                        <tr class="hover:bg-white/[0.02] border-b border-white/5 transition">
+                            <td class="py-4 px-3 text-indigo-400 font-bold italic text-xs">#${a.id}</td>
+                            <td class="py-4 px-3 uppercase text-white font-extrabold text-xs max-w-[140px] truncate" title="${a.nombre}">${a.nombre}</td>
+                            <td class="py-4 px-3 font-bold text-xs text-left">
+                                <div class="text-white flex items-center gap-1"><i class="fa-solid fa-id-card text-slate-500 text-[10px]"></i>V-${a.cedula || 'N/A'}</div>
+                                <div class="text-slate-500 text-[10px] mt-0.5 flex items-center gap-1"><i class="fa-solid fa-phone text-slate-600 text-[10px]"></i>${a.telefono || 'N/A'}</div>
+                            </td>
+                            <td class="py-4 px-3 text-[11px] font-black italic uppercase text-slate-400 max-w-[140px] truncate" title="${a.cursoNombre}">${a.cursoNombre}</td>
+                            <td class="py-4 px-3 font-black text-emerald-400 italic tracking-tighter text-xs">$${a.pago}</td>
+                            <td class="py-4 px-3 text-center">${celdaComprobante}</td>
+                            <td class="py-4 px-3 text-right">
+                                <button onclick="eliminarA(${i})" class="text-rose-500 opacity-60 hover:opacity-100 transition font-black bg-rose-500/10 hover:bg-rose-500 hover:text-white w-7 h-7 rounded-lg flex items-center justify-center ml-auto">
+                                    <i class="fa-solid fa-trash-can text-xs"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+        }
+
+        function imprimirActa(id) {
+            const c = iuditecDB.cursos.find(x => String(x.id) === String(id));
+            const filtrados = iuditecDB.alumnos.filter(a => String(a.cursoId) === String(id));
+            document.getElementById('p-curso').innerText = c.nombre;
+            document.getElementById('p-prof').innerText = c.profesor;
+            document.getElementById('p-inicio').innerText = c.inicio;
+            document.getElementById('p-cierre').innerText = c.cierre;
+            let h = `<thead><tr style="background:#eee"><th>ID CORE</th><th>CÉDULA</th><th>NOMBRE ESTUDIANTE</th><th>PAGO</th><th>RESULTADO</th></tr></thead><tbody>`;
+            h += filtrados.length ? filtrados.map(a => `<tr><td>#${a.id}</td><td>V-${a.cedula || 'N/A'}</td><td>${a.nombre}</td><td>$${a.pago}</td><td>APROBADO</td></tr>`).join('') : `<tr><td colspan="5" style="text-align:center">Base vacía</td></tr>`;
+            h += `</tbody>`;
+            document.getElementById('p-tabla').innerHTML = h;
+            window.print();
+        }
+
+        async function eliminarC(id) {
+            if (confirm("¿Eliminar curso?")) {
+                iuditecDB.cursos = iuditecDB.cursos.filter(x => String(x.id) !== String(id));
+                await saveToCore();
+                updateUI();
+            }
+        }
+
+        async function eliminarA(i) {
+            if (confirm("¿Quitar estudiante?")) {
+                iuditecDB.alumnos.splice(i, 1);
+                await saveToCore();
+                updateUI();
+            }
+        }
+
+        window.addEventListener('iuditec:db-updated', function() {
+            if (!document.getElementById('main-content').classList.contains('hidden')) {
+                updateUI();
+            }
+        });
+
+        function verComprobante(base64Data, nombreAlumno) {
+            document.getElementById('comp-alumno-title').innerText = `Pago de: ${nombreAlumno}`;
+            document.getElementById('comp-img-target').src = base64Data;
+            document.getElementById('modal-comprobante').classList.remove('hidden');
+        }
+
+        function cerrarComprobante() {
+            document.getElementById('modal-comprobante').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

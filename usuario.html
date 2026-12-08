@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IUDITEC 2026 | Aula Virtual del Alumno</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+        :root { --indigo: #6366f1; }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at top right, #1e1b4b, #000000);
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+        input { color: #000 !important; font-weight: 700 !important; background: #fff !important; outline: none; border-radius: 12px; border: none; }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- LOGIN ALUMNO -->
+    <section id="student-auth" class="fixed inset-0 z-50 flex items-center justify-center bg-black p-4">
+        <div class="glass p-12 rounded-[3rem] w-full max-w-[390px] text-center border-indigo-500/20">
+            <div class="mb-8 flex flex-col items-center justify-center">
+                <div class="w-16 h-16 bg-indigo-600 rounded-2xl shadow-lg shadow-indigo-500/50 flex items-center justify-center mb-3">
+                    <i class="fas fa-user-graduate text-3xl text-white"></i>
+                </div>
+                <h1 class="text-3xl font-black tracking-tight text-white uppercase italic">
+                    IUDI<span class="text-indigo-400 not-italic">TEC</span>
+                </h1>
+                <span class="text-[10px] tracking-[0.3em] text-indigo-400 font-medium uppercase mt-1">Portal del Alumno 2026</span>
+            </div>
+            <div class="space-y-4">
+                <input type="text" id="student-id-input" placeholder="INGRESA TU ID (EJ: IUD-4825)" class="w-full p-4 text-center uppercase tracking-widest text-xs" onkeydown="if(event.key==='Enter') accederAlumno()">
+                <button onclick="accederAlumno()" class="w-full bg-indigo-600 py-4 rounded-2xl font-black text-white uppercase tracking-widest text-xs shadow-lg shadow-indigo-500/30 hover:bg-indigo-500 transition">Ingresar al Aula</button>
+                <p id="student-login-error" class="text-rose-500 text-[10px] font-bold uppercase italic hidden">ID no localizado en el sistema</p>
+                <a href="index.html" class="block text-[10px] font-bold uppercase text-slate-500 hover:text-white pt-2">← Volver al Inicio</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- DASHBOARD ALUMNO -->
+    <div id="student-dashboard" class="hidden flex-1 max-w-6xl w-full mx-auto p-6 md:p-12">
+        <header class="flex flex-col md:flex-row justify-between items-center gap-6 mb-12 glass p-8 rounded-[2.5rem]">
+            <div>
+                <span class="text-[10px] font-black uppercase tracking-widest text-indigo-400" id="st-id-badge">#IUD-0000</span>
+                <h1 class="text-3xl md:text-4xl font-black italic uppercase tracking-tighter text-white mt-1" id="st-name">Estudiante</h1>
+                <p class="text-xs font-bold uppercase text-slate-400 mt-1" id="st-course">Curso Asignado</p>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="index.html" class="px-5 py-3 bg-white/5 border border-white/10 rounded-xl text-[10px] font-black uppercase text-slate-300 hover:text-white transition">Inicio</a>
+                <button onclick="cerrarSesionAlumno()" class="px-5 py-3 bg-rose-600/20 border border-rose-500/30 rounded-xl text-[10px] font-black uppercase text-rose-400 hover:bg-rose-600 hover:text-white transition">Salir</button>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <div class="glass p-6 rounded-[2rem]">
+                <p class="text-[10px] font-black uppercase tracking-widest text-slate-500">Facilitador</p>
+                <p class="text-lg font-black italic uppercase text-white mt-2" id="st-prof">---</p>
+            </div>
+            <div class="glass p-6 rounded-[2rem]">
+                <p class="text-[10px] font-black uppercase tracking-widest text-slate-500">Progreso Académico</p>
+                <div class="flex items-center gap-3 mt-2">
+                    <div class="flex-1 h-2.5 bg-white/10 rounded-full overflow-hidden">
+                        <div id="st-progress-bar" class="h-full bg-indigo-500 transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <span class="text-sm font-black text-indigo-400" id="st-progress-text">0%</span>
+                </div>
+            </div>
+            <div class="glass p-6 rounded-[2rem]">
+                <p class="text-[10px] font-black uppercase tracking-widest text-slate-500">Estado de Matrícula</p>
+                <p class="text-lg font-black italic uppercase text-emerald-400 mt-2"><i class="fa-solid fa-circle-check mr-1.5"></i>Activa</p>
+            </div>
+        </div>
+
+        <section>
+            <h2 class="text-2xl font-black italic uppercase text-white mb-6">Materiales y Recursos del Módulo</h2>
+            <div id="st-materials-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+    </div>
+
+    <script src="core_engine.js"></script>
+    <script>
+        let currentStudent = null;
+
+        async function accederAlumno() {
+            await syncFromServer();
+            const rawId = document.getElementById('student-id-input').value.trim().toUpperCase().replace(/^#/, '');
+            const alumno = (iuditecDB.alumnos || []).find(a => String(a.id).toUpperCase().replace(/^#/, '') === rawId);
+
+            if (!alumno) {
+                document.getElementById('student-login-error').classList.remove('hidden');
+                return;
+            }
+
+            currentStudent = alumno;
+            document.getElementById('student-login-error').classList.add('hidden');
+            document.getElementById('student-auth').classList.add('hidden');
+            document.getElementById('student-dashboard').classList.remove('hidden');
+            renderStudentView();
+        }
+
+        function renderStudentView() {
+            if (!currentStudent) return;
+            document.getElementById('st-id-badge').innerText = `#${currentStudent.id}`;
+            document.getElementById('st-name').innerText = currentStudent.nombre;
+            document.getElementById('st-course').innerText = `Programa: ${currentStudent.cursoNombre}`;
+            document.getElementById('st-prof').innerText = currentStudent.prof || 'Equipo IUDITEC';
+
+            const avance = Number(currentStudent.avance || 0);
+            document.getElementById('st-progress-bar').style.width = `${avance}%`;
+            document.getElementById('st-progress-text').innerText = `${avance}%`;
+
+            const mats = coreGetMateriales(currentStudent.cursoNombre);
+            const grid = document.getElementById('st-materials-grid');
+            if (mats.length === 0) {
+                grid.innerHTML = `<div class="col-span-full p-12 glass rounded-[2rem] text-center text-slate-500 text-xs font-bold uppercase italic">Tu facilitador aún no ha publicado recursos en este módulo.</div>`;
+                return;
+            }
+
+            grid.innerHTML = mats.map(m => `
+                <div class="glass p-6 rounded-[2rem] border-t border-indigo-500/20">
+                    <span class="bg-indigo-600/10 p-2 rounded-lg text-indigo-400 text-xs inline-block mb-3">
+                        <i class="fa-solid fa-${m.type === 'video' ? 'video' : m.type === 'pdf' ? 'file-pdf' : 'clipboard-list'}"></i>
+                    </span>
+                    <h4 class="font-black italic uppercase text-sm text-white">${m.title}</h4>
+                    <p class="text-[11px] text-slate-400 mt-2 italic">${m.desc || ''}</p>
+                    <a href="${m.url}" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-[10px] font-black uppercase text-indigo-400 hover:underline">Abrir Recurso →</a>
+                </div>
+            `).join('');
+        }
+
+        function cerrarSesionAlumno() {
+            currentStudent = null;
+            document.getElementById('student-id-input').value = '';
+            document.getElementById('student-dashboard').classList.add('hidden');
+            document.getElementById('student-auth').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
